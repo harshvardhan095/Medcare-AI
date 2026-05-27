@@ -1,5 +1,4 @@
 import Link from "next/link"
-import { createClient } from "@/lib/supabase/server"
 import { 
   Stethoscope, 
   MapPin, 
@@ -47,30 +46,10 @@ const quickActions = [
 ]
 
 export default async function DashboardPage() {
-  const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
-
-  const { data: profile } = await supabase
-    .from("profiles")
-    .select("full_name")
-    .eq("id", user?.id)
-    .single()
-
-  const { data: recentSessions } = await supabase
-    .from("symptom_sessions")
-    .select("id, symptoms, severity_level, created_at")
-    .order("created_at", { ascending: false })
-    .limit(3)
-
-  const { data: upcomingReminders } = await supabase
-    .from("checkup_reminders")
-    .select("id, title, due_date, is_completed")
-    .eq("is_completed", false)
-    .order("due_date", { ascending: true })
-    .limit(3)
-
-  const displayName = profile?.full_name || user?.email?.split("@")[0] || "there"
-  const firstName = displayName.split(" ")[0]
+  // Database-backed user/profile data removed. Showing generic dashboard.
+  const recentSessions: any[] = []
+  const upcomingReminders: any[] = []
+  const firstName = "there"
 
   return (
     <div className="space-y-8">

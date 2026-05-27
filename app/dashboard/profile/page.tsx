@@ -22,7 +22,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
-import { createClient } from "@/lib/supabase/client"
+// Profile stored locally in browser (no backend)
 
 const bloodTypes = ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"]
 const genders = ["Male", "Female", "Other", "Prefer not to say"]
@@ -46,31 +46,22 @@ export default function ProfilePage() {
 
   useEffect(() => {
     const loadProfile = async () => {
-      const supabase = createClient()
-      const { data: { user } } = await supabase.auth.getUser()
-
-      if (!user) {
-        router.push("/auth/login")
-        return
-      }
-
-      const { data } = await supabase
-        .from("profiles")
-        .select("*")
-        .eq("id", user.id)
-        .single()
-
-      if (data) {
-        setProfile({
-          full_name: data.full_name || "",
-          date_of_birth: data.date_of_birth || "",
-          gender: data.gender || "",
-          blood_type: data.blood_type || "",
-          allergies: data.allergies?.join(", ") || "",
-          chronic_conditions: data.chronic_conditions?.join(", ") || "",
-          emergency_contact_name: data.emergency_contact_name || "",
-          emergency_contact_phone: data.emergency_contact_phone || ""
-        })
+      try {
+        const data = JSON.parse(localStorage.getItem('profile') || 'null')
+        if (data) {
+          setProfile({
+            full_name: data.full_name || "",
+            date_of_birth: data.date_of_birth || "",
+            gender: data.gender || "",
+            blood_type: data.blood_type || "",
+            allergies: (data.allergies || []).join(", ") || "",
+            chronic_conditions: (data.chronic_conditions || []).join(", ") || "",
+            emergency_contact_name: data.emergency_contact_name || "",
+            emergency_contact_phone: data.emergency_contact_phone || ""
+          })
+        }
+      } catch {
+        // ignore
       }
       setLoading(false)
     }
@@ -81,42 +72,27 @@ export default function ProfilePage() {
   const handleSave = async () => {
     setSaving(true)
     setMessage(null)
+    try {
+      const allergiesArray = profile.allergies
+        .split(",")
+        .map(a => a.trim())
+        .filter(Boolean)
 
-    const supabase = createClient()
-    const { data: { user } } = await supabase.auth.getUser()
+      const conditionsArray = profile.chronic_conditions
+        .split(",")
+        .map(c => c.trim())
+        .filter(Boolean)
 
-    if (!user) return
-
-    const allergiesArray = profile.allergies
-      .split(",")
-      .map(a => a.trim())
-      .filter(Boolean)
-
-    const conditionsArray = profile.chronic_conditions
-      .split(",")
-      .map(c => c.trim())
-      .filter(Boolean)
-
-    const { error } = await supabase
-      .from("profiles")
-      .update({
-        full_name: profile.full_name || null,
-        date_of_birth: profile.date_of_birth || null,
-        gender: profile.gender || null,
-        blood_type: profile.blood_type || null,
-        allergies: allergiesArray.length > 0 ? allergiesArray : null,
-        chronic_conditions: conditionsArray.length > 0 ? conditionsArray : null,
-        emergency_contact_name: profile.emergency_contact_name || null,
-        emergency_contact_phone: profile.emergency_contact_phone || null,
+      const data = {
+        ...profile,
+        allergies: allergiesArray,
+        chronic_conditions: conditionsArray,
         updated_at: new Date().toISOString()
-      })
-      .eq("id", user.id)
-
-    if (error) {
-      setMessage({ type: "error", text: "Failed to save profile. Please try again." })
-    } else {
-      setMessage({ type: "success", text: "Profile saved successfully!" })
-      router.refresh()
+      }
+      localStorage.setItem('profile', JSON.stringify(data))
+      setMessage({ type: "success", text: "Profile saved locally." })
+    } catch {
+      setMessage({ type: "error", text: "Failed to save profile locally." })
     }
 
     setSaving(false)

@@ -35,7 +35,6 @@ import {
 } from "@/components/ui/dialog"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
-import { createClient } from "@/lib/supabase/client"
 
 // Mock data for providers - in production this would come from Google Places API
 const mockProviders = [
@@ -45,11 +44,11 @@ const mockProviders = [
     name: "City General Hospital",
     type: "hospital",
     specialization: "General Medicine",
-    address: "123 Healthcare Ave, Medical District",
-    phone: "+1 (555) 123-4567",
+    address: "123 MG Road, Connaught Place, New Delhi 110001",
+    phone: "+91 98765 43210",
     rating: 4.5,
     reviewCount: 328,
-    distance: "0.8 mi",
+    distance: "1.3 km",
     isOpen: true,
     hours: "24/7 Emergency",
     image: null
@@ -57,14 +56,14 @@ const mockProviders = [
   {
     id: "2",
     place_id: "place_2",
-    name: "Dr. Sarah Johnson",
+    name: "Dr. Suman Rao",
     type: "doctor",
     specialization: "Family Medicine",
-    address: "456 Wellness Blvd, Suite 200",
-    phone: "+1 (555) 234-5678",
+    address: "456 Brigade Road, Bengaluru 560001",
+    phone: "+91 91234 56780",
     rating: 4.8,
     reviewCount: 156,
-    distance: "1.2 mi",
+    distance: "1.9 km",
     isOpen: true,
     hours: "Mon-Fri: 9AM-6PM",
     image: null
@@ -75,11 +74,11 @@ const mockProviders = [
     name: "Urgent Care Plus",
     type: "clinic",
     specialization: "Urgent Care",
-    address: "789 Quick Care Lane",
-    phone: "+1 (555) 345-6789",
+    address: "789 Bandra West, Mumbai 400050",
+    phone: "+91 90123 45679",
     rating: 4.3,
     reviewCount: 89,
-    distance: "1.5 mi",
+    distance: "2.4 km",
     isOpen: true,
     hours: "Daily: 8AM-10PM",
     image: null
@@ -90,11 +89,11 @@ const mockProviders = [
     name: "Heart & Vascular Center",
     type: "hospital",
     specialization: "Cardiology",
-    address: "321 Cardiac Way",
-    phone: "+1 (555) 456-7890",
+    address: "321 Cardiac Way, Apollo Hospitals Campus, Chennai 600006",
+    phone: "+91 99876 54322",
     rating: 4.9,
     reviewCount: 245,
-    distance: "2.1 mi",
+    distance: "3.4 km",
     isOpen: true,
     hours: "24/7",
     image: null
@@ -102,14 +101,14 @@ const mockProviders = [
   {
     id: "5",
     place_id: "place_5",
-    name: "Dr. Michael Chen",
+    name: "Dr. Meera Sharma",
     type: "doctor",
     specialization: "Pediatrics",
-    address: "567 Children's Lane, Suite 100",
-    phone: "+1 (555) 567-8901",
+    address: "567 Pune Road, Pune 411001",
+    phone: "+91 90123 98765",
     rating: 4.7,
     reviewCount: 203,
-    distance: "2.3 mi",
+    distance: "3.7 km",
     isOpen: false,
     hours: "Mon-Fri: 8AM-5PM",
     image: null
@@ -120,11 +119,11 @@ const mockProviders = [
     name: "Community Health Clinic",
     type: "clinic",
     specialization: "Primary Care",
-    address: "890 Community Dr",
-    phone: "+1 (555) 678-9012",
+    address: "890 Sector 17, Gurugram 122001",
+    phone: "+91 90123 67890",
     rating: 4.2,
     reviewCount: 67,
-    distance: "2.8 mi",
+    distance: "4.5 km",
     isOpen: true,
     hours: "Mon-Sat: 7AM-7PM",
     image: null
@@ -167,47 +166,46 @@ export default function ProvidersPage() {
     return matchesSearch && matchesType && matchesSpec
   })
 
-  const toggleSaveProvider = async (provider: typeof mockProviders[0]) => {
-    const supabase = createClient()
-    const { data: { user } } = await supabase.auth.getUser()
-    
-    if (!user) return
+  const toggleSaveProvider = (provider: typeof mockProviders[0]) => {
+    try {
+      const stored = localStorage.getItem("saved_providers")
+      const list: string[] = stored ? JSON.parse(stored) : []
 
-    if (savedProviders.includes(provider.place_id)) {
-      await supabase
-        .from("saved_providers")
-        .delete()
-        .eq("user_id", user.id)
-        .eq("provider_place_id", provider.place_id)
-      setSavedProviders(prev => prev.filter(id => id !== provider.place_id))
-    } else {
-      await supabase.from("saved_providers").insert({
-        user_id: user.id,
-        provider_place_id: provider.place_id,
-        provider_name: provider.name,
-        provider_type: provider.type
-      })
-      setSavedProviders(prev => [...prev, provider.place_id])
+      if (list.includes(provider.place_id)) {
+        const next = list.filter((id) => id !== provider.place_id)
+        localStorage.setItem("saved_providers", JSON.stringify(next))
+        setSavedProviders(next)
+      } else {
+        const next = [...list, provider.place_id]
+        localStorage.setItem("saved_providers", JSON.stringify(next))
+        setSavedProviders(next)
+      }
+    } catch (e) {
+      // ignore localStorage errors in restrictive environments
     }
   }
 
-  const handleSubmitRating = async () => {
+  const handleSubmitRating = () => {
     if (!selectedProvider) return
 
-    const supabase = createClient()
-    const { data: { user } } = await supabase.auth.getUser()
-    
-    if (!user) return
-
-    await supabase.from("provider_ratings").insert({
-      user_id: user.id,
-      provider_place_id: selectedProvider.place_id,
-      provider_name: selectedProvider.name,
-      provider_type: selectedProvider.type,
-      rating: userRating,
-      review: userReview,
-      specialization: selectedProvider.specialization
-    })
+    try {
+      const stored = localStorage.getItem("provider_ratings")
+      const list = stored ? JSON.parse(stored) : []
+      const entry = {
+        id: Date.now().toString(),
+        provider_place_id: selectedProvider.place_id,
+        provider_name: selectedProvider.name,
+        provider_type: selectedProvider.type,
+        rating: userRating,
+        review: userReview,
+        specialization: selectedProvider.specialization,
+        created_at: new Date().toISOString(),
+      }
+      const next = [entry, ...list]
+      localStorage.setItem("provider_ratings", JSON.stringify(next))
+    } catch (e) {
+      // ignore
+    }
 
     setRatingDialogOpen(false)
     setUserRating(5)

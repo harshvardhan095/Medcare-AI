@@ -30,7 +30,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
-import { createClient } from "@/lib/supabase/client"
 
 interface Reminder {
   id: string
@@ -62,15 +61,12 @@ export default function RemindersPage() {
     frequency: "once"
   })
 
-  const loadReminders = async () => {
-    const supabase = createClient()
-    const { data } = await supabase
-      .from("checkup_reminders")
-      .select("*")
-      .order("due_date", { ascending: true })
-
-    if (data) {
+  const loadReminders = () => {
+    try {
+      const data = JSON.parse(localStorage.getItem('checkup_reminders') || '[]')
       setReminders(data)
+    } catch {
+      setReminders([])
     }
     setLoading(false)
   }
@@ -79,41 +75,50 @@ export default function RemindersPage() {
     loadReminders()
   }, [])
 
-  const handleAddReminder = async () => {
+  const handleAddReminder = () => {
     if (!newReminder.title || !newReminder.due_date) return
 
     setSaving(true)
-    const supabase = createClient()
-    const { data: { user } } = await supabase.auth.getUser()
-
-    if (!user) return
-
-    await supabase.from("checkup_reminders").insert({
-      user_id: user.id,
+    const reminder: Reminder = {
+      id: Date.now().toString(),
       title: newReminder.title,
       description: newReminder.description || null,
       due_date: newReminder.due_date,
-      frequency: newReminder.frequency
-    })
-
-    setNewReminder({ title: "", description: "", due_date: "", frequency: "once" })
-    setDialogOpen(false)
+      frequency: newReminder.frequency,
+      is_completed: false
+    }
+    try {
+      const existing = JSON.parse(localStorage.getItem('checkup_reminders') || '[]')
+      existing.unshift(reminder)
+      localStorage.setItem('checkup_reminders', JSON.stringify(existing))
+      setNewReminder({ title: "", description: "", due_date: "", frequency: "once" })
+      setDialogOpen(false)
+    } catch {
+      // ignore
+    }
     setSaving(false)
     loadReminders()
   }
 
-  const handleToggleComplete = async (reminder: Reminder) => {
-    const supabase = createClient()
-    await supabase
-      .from("checkup_reminders")
-      .update({ is_completed: !reminder.is_completed })
-      .eq("id", reminder.id)
+  const handleToggleComplete = (reminder: Reminder) => {
+    try {
+      const existing = JSON.parse(localStorage.getItem('checkup_reminders') || '[]')
+      const updated = existing.map((r: Reminder) => r.id === reminder.id ? { ...r, is_completed: !r.is_completed } : r)
+      localStorage.setItem('checkup_reminders', JSON.stringify(updated))
+    } catch {
+      // ignore
+    }
     loadReminders()
   }
 
-  const handleDelete = async (id: string) => {
-    const supabase = createClient()
-    await supabase.from("checkup_reminders").delete().eq("id", id)
+  const handleDelete = (id: string) => {
+    try {
+      const existing = JSON.parse(localStorage.getItem('checkup_reminders') || '[]')
+      const filtered = existing.filter((r: Reminder) => r.id !== id)
+      localStorage.setItem('checkup_reminders', JSON.stringify(filtered))
+    } catch {
+      // ignore
+    }
     loadReminders()
   }
 

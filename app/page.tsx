@@ -78,10 +78,10 @@ export default function HomePage() {
               <span className="text-xl font-bold text-foreground">MedCare</span>
             </div>
             <div className="flex items-center gap-4">
-              <Link href="/auth/login">
-                <Button variant="ghost">Sign In</Button>
+              <Link href="/dashboard">
+                <Button variant="ghost">Dashboard</Button>
               </Link>
-              <Link href="/auth/sign-up">
+              <Link href="/dashboard/symptoms">
                 <Button>Get Started</Button>
               </Link>
             </div>
@@ -105,7 +105,7 @@ export default function HomePage() {
               and manage your health journey - all in one place.
             </p>
             <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Link href="/auth/sign-up">
+              <Link href="/dashboard/symptoms">
                 <Button size="lg" className="px-8">
                   Start Free <ArrowRight className="ml-2 h-4 w-4" />
                 </Button>
@@ -181,7 +181,7 @@ export default function HomePage() {
             emergency guides, and personalized recommendations.
           </p>
           <div className="mt-10">
-            <Link href="/auth/sign-up">
+            <Link href="/dashboard/symptoms">
               <Button size="lg" variant="secondary" className="px-8">
                 Create Free Account <ArrowRight className="ml-2 h-4 w-4" />
               </Button>

@@ -31,7 +31,7 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 import { Badge } from "@/components/ui/badge"
-import { createClient } from "@/lib/supabase/client"
+// Reports stored locally in browser (no backend)
 
 interface Report {
   id: string
@@ -82,15 +82,12 @@ export default function ReportsPage() {
     notes: ""
   })
 
-  const loadReports = async () => {
-    const supabase = createClient()
-    const { data } = await supabase
-      .from("medical_reports")
-      .select("*")
-      .order("report_date", { ascending: false })
-
-    if (data) {
+  const loadReports = () => {
+    try {
+      const data = JSON.parse(localStorage.getItem('medical_reports') || '[]')
       setReports(data)
+    } catch {
+      setReports([])
     }
     setLoading(false)
   }
@@ -99,31 +96,39 @@ export default function ReportsPage() {
     loadReports()
   }, [])
 
-  const handleAddReport = async () => {
+  const handleAddReport = () => {
     if (!newReport.report_type) return
 
     setSaving(true)
-    const supabase = createClient()
-    const { data: { user } } = await supabase.auth.getUser()
-
-    if (!user) return
-
-    await supabase.from("medical_reports").insert({
-      user_id: user.id,
+    const report: Report = {
+      id: Date.now().toString(),
       report_type: newReport.report_type,
       report_date: newReport.report_date || null,
-      notes: newReport.notes || null
-    })
-
-    setNewReport({ report_type: "", report_date: "", notes: "" })
-    setDialogOpen(false)
+      file_url: null,
+      notes: newReport.notes || null,
+      created_at: new Date().toISOString()
+    }
+    try {
+      const existing = JSON.parse(localStorage.getItem('medical_reports') || '[]')
+      existing.unshift(report)
+      localStorage.setItem('medical_reports', JSON.stringify(existing))
+      setNewReport({ report_type: "", report_date: "", notes: "" })
+      setDialogOpen(false)
+    } catch {
+      // ignore
+    }
     setSaving(false)
     loadReports()
   }
 
-  const handleDelete = async (id: string) => {
-    const supabase = createClient()
-    await supabase.from("medical_reports").delete().eq("id", id)
+  const handleDelete = (id: string) => {
+    try {
+      const existing = JSON.parse(localStorage.getItem('medical_reports') || '[]')
+      const filtered = existing.filter((r: Report) => r.id !== id)
+      localStorage.setItem('medical_reports', JSON.stringify(filtered))
+    } catch {
+      // ignore
+    }
     loadReports()
   }
 

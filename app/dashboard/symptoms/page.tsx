@@ -19,7 +19,7 @@ import { Input } from "@/components/ui/input"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { ScrollArea } from "@/components/ui/scroll-area"
 import { cn } from "@/lib/utils"
-import { createClient } from "@/lib/supabase/client"
+// Removed backend save; sessions will be saved locally in the browser
 
 const commonSymptoms = [
   "Headache",
@@ -99,14 +99,6 @@ export default function SymptomCheckerPage() {
     if (messages.length === 0) return
     setSaving(true)
 
-    const supabase = createClient()
-    const { data: { user } } = await supabase.auth.getUser()
-
-    if (!user) {
-      setSaving(false)
-      return
-    }
-
     // Extract symptoms from user messages
     const userMessages = messages.filter(m => m.role === "user")
     const symptoms = userMessages.map(m => getTextFromParts(m.parts)).filter(Boolean)
@@ -120,7 +112,7 @@ export default function SymptomCheckerPage() {
     // Determine severity level based on keywords
     let severityLevel = "low"
     const allText = messages.map(m => getTextFromParts(m.parts)).join(" ").toLowerCase()
-    if (allText.includes("emergency") || allText.includes("call 911") || allText.includes("immediate")) {
+    if (allText.includes("emergency") || allText.includes("call 112") || allText.includes("immediate")) {
       severityLevel = "emergency"
     } else if (allText.includes("urgent") || allText.includes("soon as possible")) {
       severityLevel = "high"
@@ -128,18 +120,25 @@ export default function SymptomCheckerPage() {
       severityLevel = "medium"
     }
 
-    await supabase.from("symptom_sessions").insert({
-      user_id: user.id,
+    const session = {
+      id: Date.now().toString(),
       symptoms,
-      ai_diagnosis: { 
-        messages: messages.map(m => ({
-          role: m.role,
-          content: getTextFromParts(m.parts)
-        })),
-        last_response: lastDiagnosis 
+      ai_diagnosis: {
+        messages: messages.map(m => ({ role: m.role, content: getTextFromParts(m.parts) })),
+        last_response: lastDiagnosis
       },
       severity_level: severityLevel,
-    })
+      created_at: new Date().toISOString()
+    }
+
+    // Save locally in browser storage
+    try {
+      const existing = JSON.parse(localStorage.getItem('symptom_sessions') || '[]')
+      existing.unshift(session)
+      localStorage.setItem('symptom_sessions', JSON.stringify(existing))
+    } catch {
+      // ignore localStorage errors
+    }
 
     setSaving(false)
     setSaved(true)

@@ -25,18 +25,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
-import { createClient } from "@/lib/supabase/client"
-import type { User as SupabaseUser } from "@supabase/supabase-js"
-
-interface Profile {
-  id: string
-  full_name: string | null
-}
-
-interface DashboardNavProps {
-  user: SupabaseUser
-  profile: Profile | null
-}
+// Navigation no longer depends on authentication - simplified for chatbot-only mode
 
 const navItems = [
   { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
@@ -50,19 +39,11 @@ const navItems = [
   { href: "/dashboard/profile", label: "Profile", icon: User },
 ]
 
-export function DashboardNav({ user, profile }: DashboardNavProps) {
+export function DashboardNav() {
   const pathname = usePathname()
   const router = useRouter()
-
-  const handleSignOut = async () => {
-    const supabase = createClient()
-    await supabase.auth.signOut()
-    router.push("/")
-    router.refresh()
-  }
-
-  const displayName = profile?.full_name || user.email?.split("@")[0] || "User"
-  const initials = displayName.split(" ").map(n => n[0]).join("").toUpperCase().slice(0, 2)
+  const displayName = "User"
+  const initials = "US"
 
   return (
     <>
@@ -104,9 +85,6 @@ export function DashboardNav({ user, profile }: DashboardNavProps) {
                 </Avatar>
                 <div className="flex flex-col items-start text-left">
                   <span className="text-sm font-medium text-foreground">{displayName}</span>
-                  <span className="text-xs text-muted-foreground truncate max-w-[140px]">
-                    {user.email}
-                  </span>
                 </div>
               </Button>
             </DropdownMenuTrigger>
@@ -116,11 +94,6 @@ export function DashboardNav({ user, profile }: DashboardNavProps) {
                   <User className="mr-2 h-4 w-4" />
                   Profile Settings
                 </Link>
-              </DropdownMenuItem>
-              <DropdownMenuSeparator />
-              <DropdownMenuItem onClick={handleSignOut} className="text-destructive">
-                <LogOut className="mr-2 h-4 w-4" />
-                Sign Out
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
@@ -150,11 +123,7 @@ export function DashboardNav({ user, profile }: DashboardNavProps) {
                 Profile
               </Link>
             </DropdownMenuItem>
-            <DropdownMenuSeparator />
-            <DropdownMenuItem onClick={handleSignOut} className="text-destructive">
-              <LogOut className="mr-2 h-4 w-4" />
-              Sign Out
-            </DropdownMenuItem>
+            
           </DropdownMenuContent>
         </DropdownMenu>
       </header>

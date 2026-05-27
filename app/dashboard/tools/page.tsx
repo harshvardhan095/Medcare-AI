@@ -1,4 +1,3 @@
-import { createClient } from "@/lib/supabase/server"
 import { 
   ShieldCheck, 
   AlertTriangle,
@@ -16,16 +15,10 @@ const priorityColors: Record<string, string> = {
 }
 
 export default async function ToolsPage() {
-  const supabase = await createClient()
-
-  const { data: tools } = await supabase
-    .from("recommended_tools")
-    .select("*")
-    .order("priority", { ascending: true })
-
-  const essentialTools = tools?.filter(t => t.priority === "Essential") || []
-  const importantTools = tools?.filter(t => t.priority === "Important") || []
-  const recommendedTools = tools?.filter(t => t.priority === "Recommended") || []
+  // Tools stored in backend removed — using empty lists for now
+  const essentialTools: any[] = []
+  const importantTools: any[] = []
+  const recommendedTools: any[] = []
 
   return (
     <div className="space-y-6">
@@ -100,7 +93,7 @@ export default async function ToolsPage() {
         </div>
       )}
 
-      {(!tools || tools.length === 0) && (
+      {(essentialTools.length + importantTools.length + recommendedTools.length === 0) && (
         <Card>
           <CardContent className="p-12 text-center">
             <ShieldCheck className="h-12 w-12 text-muted-foreground/50 mx-auto mb-4" />

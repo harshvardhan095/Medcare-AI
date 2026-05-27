@@ -22,10 +22,10 @@ const mockPharmacies = [
   {
     id: "1",
     name: "MedExpress Pharmacy",
-    address: "123 Health Street, Downtown",
-    phone: "+1 (555) 111-2222",
+    address: "123 MG Road, Connaught Place, New Delhi 110001",
+    phone: "+91 98765 43210",
     rating: 4.6,
-    distance: "0.5 mi",
+    distance: "0.8 km",
     isOpen: true,
     hours: "8AM - 10PM",
     hasDelivery: true,
@@ -34,10 +34,10 @@ const mockPharmacies = [
   {
     id: "2",
     name: "CarePlus Drugstore",
-    address: "456 Wellness Ave, Suite 1",
-    phone: "+1 (555) 222-3333",
+    address: "456 Brigade Road, Bengaluru 560001",
+    phone: "+91 91234 56789",
     rating: 4.4,
-    distance: "0.8 mi",
+    distance: "1.2 km",
     isOpen: true,
     hours: "24/7",
     hasDelivery: true,
@@ -46,10 +46,10 @@ const mockPharmacies = [
   {
     id: "3",
     name: "Community Health Pharmacy",
-    address: "789 Care Lane",
-    phone: "+1 (555) 333-4444",
+    address: "789 Bandra West, Mumbai 400050",
+    phone: "+91 90123 45678",
     rating: 4.8,
-    distance: "1.2 mi",
+    distance: "2.0 km",
     isOpen: true,
     hours: "7AM - 9PM",
     hasDelivery: false,
@@ -58,10 +58,10 @@ const mockPharmacies = [
   {
     id: "4",
     name: "QuickMeds 24hr",
-    address: "321 Emergency Blvd",
-    phone: "+1 (555) 444-5555",
+    address: "321 Park Street, Kolkata 700016",
+    phone: "+91 99876 54321",
     rating: 4.2,
-    distance: "1.5 mi",
+    distance: "2.4 km",
     isOpen: true,
     hours: "24/7",
     hasDelivery: true,
@@ -72,10 +72,10 @@ const mockPharmacies = [
 const medicalVans = [
   {
     id: "v1",
-    name: "THS Mobile Health Van",
+    name: "City Mobile Clinic",
     description: "Full mobile clinic with basic diagnostics, vaccinations, and pharmacy",
     services: ["Basic checkups", "Vaccinations", "Prescriptions", "First aid"],
-    phone: "+1 (555) 555-6666",
+    phone: "+91 90000 11111",
     schedule: "Mon-Fri: 9AM-5PM, Sat: 10AM-2PM"
   },
   {
@@ -83,7 +83,7 @@ const medicalVans = [
     name: "MedOnWheels Emergency",
     description: "24/7 emergency medical van service for urgent home visits",
     services: ["Emergency care", "IV fluids", "Wound care", "Medical transport"],
-    phone: "+1 (555) 666-7777",
+    phone: "+91 90000 22222",
     schedule: "24/7 Emergency Service"
   }
 ]

@@ -33,10 +33,10 @@ const emergencyGuides = [
     color: "bg-destructive/10 text-destructive",
     steps: [
       { title: "Check Responsiveness", content: "Tap the person's shoulders and shout 'Are you okay?' If no response, call for help immediately." },
-      { title: "Call Emergency Services", content: "Call 911 (or your local emergency number) or ask someone nearby to call while you begin CPR." },
+      { title: "Call Emergency Services", content: "Call 112 (India's national emergency number) or ask someone nearby to call while you begin CPR. In India, other useful numbers: Police 100, Fire 101, Ambulance 102." },
       { title: "Position the Person", content: "Place the person on their back on a firm, flat surface. Kneel beside their chest." },
       { title: "Begin Chest Compressions", content: "Place the heel of one hand on the center of the chest (between the nipples). Place your other hand on top, interlacing fingers. Keep arms straight." },
-      { title: "Push Hard and Fast", content: "Compress the chest at least 2 inches deep. Perform 30 compressions at a rate of 100-120 per minute (to the beat of 'Stayin' Alive')." },
+      { title: "Push Hard and Fast", content: "Compress the chest at least 5 cm (about 2 inches) deep. Perform 30 compressions at a rate of 100-120 per minute (to the beat of 'Stayin' Alive')." },
       { title: "Give Rescue Breaths (if trained)", content: "Tilt head back, lift chin, pinch nose closed. Give 2 breaths (1 second each), watching for chest rise." },
       { title: "Continue Cycles", content: "Continue 30 compressions and 2 breaths until help arrives or the person starts breathing." }
     ],
@@ -59,7 +59,7 @@ const emergencyGuides = [
       { title: "Make a Fist", content: "Make a fist with one hand. Place it thumb-side just above the person's navel (belly button), below the ribcage." },
       { title: "Perform Abdominal Thrusts", content: "Grasp your fist with your other hand. Give quick, upward thrusts into the abdomen." },
       { title: "Repeat", content: "Continue thrusts until the object is expelled or the person becomes unconscious." },
-      { title: "If Person Becomes Unconscious", content: "Lower them to the ground, call 911, and begin CPR. Check mouth for visible objects before giving breaths." }
+      { title: "If Person Becomes Unconscious", content: "Lower them to the ground, call 112, and begin CPR. Check mouth for visible objects before giving breaths." }
     ],
     warnings: [
       "For pregnant women or obese persons, perform chest thrusts instead of abdominal thrusts.",
@@ -75,12 +75,12 @@ const emergencyGuides = [
     color: "bg-destructive/10 text-destructive",
     steps: [
       { title: "Ensure Safety", content: "Make sure the scene is safe. If possible, wear gloves or use a barrier to avoid contact with blood." },
-      { title: "Call for Help", content: "Call 911 immediately for severe bleeding. Have someone stay on the line." },
+      { title: "Call for Help", content: "Call 112 immediately for severe bleeding. Have someone stay on the line." },
       { title: "Apply Direct Pressure", content: "Use a clean cloth, bandage, or clothing. Press firmly directly on the wound." },
       { title: "Maintain Pressure", content: "Do not lift the cloth to check - this disrupts clotting. Add more layers on top if blood soaks through." },
       { title: "Elevate if Possible", content: "If the wound is on an arm or leg, raise it above heart level while maintaining pressure." },
       { title: "Apply Pressure Points", content: "If bleeding continues, press on the artery between the wound and heart (inner arm or groin)." },
-      { title: "Use a Tourniquet (Last Resort)", content: "For life-threatening limb bleeding that won't stop: apply a tourniquet 2-3 inches above wound, tighten until bleeding stops. Note the time applied." }
+      { title: "Use a Tourniquet (Last Resort)", content: "For life-threatening limb bleeding that won't stop: apply a tourniquet 5-7.5 cm (2-3 inches) above wound, tighten until bleeding stops. Note the time applied." }
     ],
     warnings: [
       "Never remove an embedded object - stabilize it in place.",
@@ -96,7 +96,7 @@ const emergencyGuides = [
     color: "bg-chart-4/10 text-chart-4",
     steps: [
       { title: "Identify Signs", content: "Pain, swelling, deformity, inability to move the area, bruising, or bone visible through skin (open fracture)." },
-      { title: "Call for Help", content: "For severe fractures, open fractures, or suspected spine/neck injuries, call 911 immediately." },
+      { title: "Call for Help", content: "For severe fractures, open fractures, or suspected spine/neck injuries, call 112 immediately." },
       { title: "Do Not Move Unnecessarily", content: "Keep the person still. Do not try to realign the bone or push it back in." },
       { title: "Immobilize the Area", content: "Splint the injury in the position found. Use boards, rolled newspapers, or padded rigid materials." },
       { title: "Extend the Splint", content: "The splint should extend beyond the joints above and below the fracture." },
@@ -122,7 +122,7 @@ const emergencyGuides = [
       { title: "Cover the Burn", content: "Use a sterile, non-fluffy bandage or clean cloth. Do not use cotton balls or adhesive bandages directly on burns." },
       { title: "Do NOT Apply", content: "Never apply ice, butter, toothpaste, or other home remedies. These can cause more damage." },
       { title: "Manage Pain", content: "Over-the-counter pain relievers (ibuprofen, acetaminophen) can help. Keep the person warm to prevent shock." },
-      { title: "Seek Medical Help", content: "Get immediate medical attention for burns on face, hands, feet, genitals, or joints; burns larger than 3 inches; or deep/electrical burns." }
+      { title: "Seek Medical Help", content: "Get immediate medical attention for burns on face, hands, feet, genitals, or joints; burns larger than ~8 cm (3 inches); or deep/electrical burns." }
     ],
     warnings: [
       "For electrical burns, do not touch the person until the power source is disconnected.",
@@ -140,7 +140,7 @@ const emergencyGuides = [
       { title: "F - Face Drooping", content: "Ask the person to smile. Does one side of the face droop or feel numb?" },
       { title: "A - Arm Weakness", content: "Ask them to raise both arms. Does one arm drift downward or feel weak/numb?" },
       { title: "S - Speech Difficulty", content: "Ask them to repeat a simple sentence. Is their speech slurred or strange?" },
-      { title: "T - Time to Call 911", content: "If ANY of these signs are present, call 911 immediately. Note the time symptoms started." },
+      { title: "T - Time to Call 112", content: "If ANY of these signs are present, call 112 immediately. Note the time symptoms started." },
       { title: "Keep Person Calm", content: "Help them lie down with head slightly elevated. Loosen any tight clothing." },
       { title: "Do Not Give Food or Water", content: "They may have difficulty swallowing, which could cause choking." },
       { title: "Monitor and Prepare", content: "Be ready to perform CPR if they become unresponsive. Stay with them until help arrives." }
@@ -158,12 +158,12 @@ const emergencyGuides = [
     severity: "high",
     color: "bg-chart-4/10 text-chart-4",
     steps: [
-      { title: "Recognize Heat Stroke", content: "High body temp (103°F+), hot/red/dry skin (no sweating), rapid pulse, confusion, loss of consciousness. This is life-threatening!" },
-      { title: "Call 911 Immediately", content: "Heat stroke is a medical emergency. Get professional help while beginning cooling." },
+      { title: "Recognize Heat Stroke", content: "Very high body temperature (≥40°C / ≥104°F), hot/red/dry skin (no sweating), rapid pulse, confusion, loss of consciousness. This is life-threatening!" },
+      { title: "Call 112 Immediately", content: "Heat stroke is a medical emergency. Get professional help while beginning cooling." },
       { title: "Move to Cool Area", content: "Get the person to shade or air-conditioned space immediately." },
       { title: "Cool Rapidly", content: "Immerse in cool water if possible. Otherwise, spray with cool water and fan vigorously." },
       { title: "Apply Ice Packs", content: "Place ice packs or cold wet towels on neck, armpits, and groin - areas with blood vessels close to skin." },
-      { title: "Monitor Temperature", content: "Continue cooling until body temperature drops to 101-102°F. Do not overcool." },
+      { title: "Monitor Temperature", content: "Continue cooling until body temperature drops to 38.3–39°C (101–102°F). Do not overcool." },
       { title: "Do Not Give Fluids if Unconscious", content: "Only give water if the person is conscious and able to drink." }
     ],
     warnings: [
@@ -180,7 +180,7 @@ const emergencyGuides = [
     color: "bg-destructive/10 text-destructive",
     steps: [
       { title: "Recognize Symptoms", content: "Difficulty breathing, swelling of throat/tongue, widespread hives, dizziness, rapid heartbeat, nausea/vomiting, feeling of doom." },
-      { title: "Call 911 Immediately", content: "Anaphylaxis can be fatal within minutes. Don't wait to see if symptoms improve." },
+      { title: "Call 112 Immediately", content: "Anaphylaxis can be fatal within minutes. Don't wait to see if symptoms improve." },
       { title: "Use Epinephrine (EpiPen)", content: "If available, inject epinephrine into outer thigh. Can be given through clothing. Hold for 10 seconds." },
       { title: "Position the Person", content: "If breathing is difficult, help them sit up. If they're dizzy/faint, lay them down with legs elevated." },
       { title: "Be Ready to Give Second Dose", content: "If symptoms don't improve in 5-15 minutes, a second dose of epinephrine may be needed." },
@@ -188,7 +188,7 @@ const emergencyGuides = [
       { title: "Begin CPR if Needed", content: "If they become unresponsive and stop breathing, begin CPR immediately." }
     ],
     warnings: [
-      "Always call 911 even if epinephrine is given - they need monitoring.",
+      "Always call 112 even if epinephrine is given - they need monitoring.",
       "People with known severe allergies should carry two epinephrine auto-injectors at all times."
     ]
   },
@@ -201,11 +201,11 @@ const emergencyGuides = [
     color: "bg-destructive/10 text-destructive",
     steps: [
       { title: "Recognize Signs", content: "Infant cannot cry, cough, or breathe. May have bluish skin color. Appears distressed." },
-      { title: "Call 911", content: "Have someone call emergency services while you begin first aid." },
+      { title: "Call 112", content: "Have someone call emergency services while you begin first aid." },
       { title: "Position for Back Blows", content: "Hold infant face-down along your forearm, supporting their head. Rest your arm on your thigh." },
       { title: "Give 5 Back Blows", content: "Using the heel of your hand, give 5 firm back blows between the shoulder blades." },
       { title: "Turn for Chest Thrusts", content: "Turn infant face-up, supporting head and neck. Keep head lower than chest." },
-      { title: "Give 5 Chest Thrusts", content: "Place 2 fingers on breastbone just below nipple line. Give 5 quick downward thrusts (about 1.5 inches deep)." },
+      { title: "Give 5 Chest Thrusts", content: "Place 2 fingers on breastbone just below nipple line. Give 5 quick downward thrusts (about 4 cm / ≈1.5 inches deep)." },
       { title: "Repeat", content: "Continue alternating 5 back blows and 5 chest thrusts until object is expelled or infant becomes unconscious." },
       { title: "If Unconscious", content: "Begin infant CPR. Check mouth for visible objects before giving breaths." }
     ],
@@ -223,7 +223,7 @@ const emergencyGuides = [
     color: "bg-chart-4/10 text-chart-4",
     steps: [
       { title: "Stay Calm", content: "Most seizures end on their own within a few minutes. Your job is to keep them safe." },
-      { title: "Time the Seizure", content: "Note when it started. Call 911 if it lasts more than 5 minutes." },
+      { title: "Time the Seizure", content: "Note when it started. Call 112 if it lasts more than 5 minutes." },
       { title: "Clear the Area", content: "Move hard or sharp objects away. Cushion their head with something soft." },
       { title: "Do NOT Restrain", content: "Don't try to hold them down or stop their movements. Let the seizure run its course." },
       { title: "Do NOT Put Anything in Mouth", content: "They cannot swallow their tongue. Putting objects in mouth can cause injury." },
@@ -231,7 +231,7 @@ const emergencyGuides = [
       { title: "Stay Until Fully Alert", content: "They may be confused or sleepy afterward. Stay with them until they're fully aware." }
     ],
     warnings: [
-      "Call 911 if: seizure lasts 5+ minutes, person doesn't regain consciousness, another seizure occurs, person is injured, pregnant, or has diabetes.",
+      "Call 112 if: seizure lasts 5+ minutes, person doesn't regain consciousness, another seizure occurs, person is injured, pregnant, or has diabetes.",
       "Never try to force their mouth open or hold down their tongue."
     ]
   }
@@ -269,7 +269,7 @@ export default function EmergencyPage() {
               </div>
             </div>
             <Button variant="destructive" asChild>
-              <a href="tel:911">Call 911</a>
+              <a href="tel:112">Call 112</a>
             </Button>
           </CardContent>
         </Card>
@@ -348,9 +348,9 @@ export default function EmergencyPage() {
           </p>
         </div>
         <Button variant="destructive" size="lg" asChild>
-          <a href="tel:911">
+          <a href="tel:112">
             <Phone className="h-5 w-5 mr-2" />
-            Call 911
+            Call 112
           </a>
         </Button>
       </div>
@@ -452,7 +452,7 @@ export default function EmergencyPage() {
           <p className="text-sm text-muted-foreground">
             <strong className="text-foreground">Important:</strong> These guides are for educational purposes and to help you respond while 
             professional help is on the way. They do not replace professional medical training or emergency services. 
-            Always call emergency services (911) for life-threatening situations.
+            Always call emergency services (112 in India) for life-threatening situations.
           </p>
         </CardContent>
       </Card>
